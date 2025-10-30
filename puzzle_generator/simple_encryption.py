@@ -31,9 +31,6 @@ def get_decrypt(
             in_bytes, signature_hasher().digest_size
         )
         res = proc_bytes(encrypted, in_pass, proc_hasher)
-
-        if hash_bytes(res, signature_hasher) == signature:
-            return res
         return None
 
     def _decrypt(in_str: str, in_pass: str) -> str | None:
