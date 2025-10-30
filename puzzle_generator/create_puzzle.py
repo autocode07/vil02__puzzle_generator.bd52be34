@@ -126,23 +126,9 @@ class SpicedSimpleEncryptionConfigurator:
             run_puzzle,
         ]
 
-    def get_constants_str(
-        self,
-    ) -> str:
-        proc_spices_str = (
-            f"_PROC_SPICES = {_list_of_bytes_to_codestr(self._proc_spices)}"
-        )
-        signature_spices_str = (
-            f"_SIGNATURE_SPICES = {_list_of_bytes_to_codestr(self._signature_spices)}"
-        )
-        decrypt_str = (
-            "_DECRYPT = get_decrypt("
-            f"{_get_hasher_name(self._proc_hasher)}, "
-            f"{_get_hasher_name(self._signature_hasher)}, "
-            "_PROC_SPICES, "
-            "_SIGNATURE_SPICES)"
-        )
-        return "\n".join([proc_spices_str, signature_spices_str, decrypt_str])
+    def get_constants_str(self) -> str:
+        """TODO: Implement this function"""
+        pass
 
 
 def _get_configurator(**kwargs):
