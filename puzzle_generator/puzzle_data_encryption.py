@@ -11,6 +11,4 @@ def encrypt_data(in_data, in_encrypt):
 
 def decrypt_data(in_rest: str, in_pass: str, in_decrypt):
     rest_str = in_decrypt(in_rest, in_pass)
-    if rest_str is None:
-        return None
     return json.loads(rest_str)
