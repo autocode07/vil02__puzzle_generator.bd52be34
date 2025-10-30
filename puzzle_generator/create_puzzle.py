@@ -90,8 +90,9 @@ class SimpleEncryptionConfigurator:
         )
 
 
-def _list_of_bytes_to_str(in_list: typing.List[bytes]) -> str:
-    return str([bu.bytes_to_bytestr(_) for _ in in_list])
+def _list_of_bytes_to_codestr(in_list: typing.List[bytes]) -> str:
+    raw_str = _list_of_bytes_to_str(in_list)
+    return f"[bytestr_to_bytes(_) for _ in {raw_str}]"
 
 
 def _list_of_bytes_to_codestr(in_list: typing.List[bytes]) -> str:
