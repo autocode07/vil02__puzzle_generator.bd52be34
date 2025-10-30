@@ -95,6 +95,7 @@ def _list_of_bytes_to_str(in_list: typing.List[bytes]) -> str:
 
 
 def _list_of_bytes_to_codestr(in_list: typing.List[bytes]) -> str:
+    """TODO: Implement this function"""
     raw_str = _list_of_bytes_to_str(in_list)
     return f"[bytestr_to_bytes(_) for _ in {raw_str}]"
 
