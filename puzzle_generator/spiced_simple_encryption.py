@@ -43,17 +43,6 @@ def get_decrypt(
     assert signature_spices
 
     def _decrypt_bytes(in_bytes: bytes, in_pass: bytes) -> bytes | None:
-        for proc_spice in proc_spices:
-            encrypted, signature = split_encrypted_and_signature(
-                in_bytes, signature_hasher().digest_size
-            )
-            res = proc_bytes(encrypted, in_pass + proc_spice, proc_hasher)
-
-            if any(
-                hash_bytes(res + _, signature_hasher) == signature
-                for _ in signature_spices
-            ):
-                return res
         return None
 
     def _decrypt(in_str: str, in_pass: str) -> str | None:
