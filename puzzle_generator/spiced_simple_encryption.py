@@ -57,7 +57,6 @@ def get_decrypt(
         return None
 
     def _decrypt(in_str: str, in_pass: str) -> str | None:
-        res = _decrypt_bytes(bytestr_to_bytes(in_str), in_pass.encode())
         if res is not None:
             return res.decode()
         return res
