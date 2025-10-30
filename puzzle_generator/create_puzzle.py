@@ -61,33 +61,31 @@ def _get_some_spices():
 
 
 class SimpleEncryptionConfigurator:
+
     def __init__(self, **kwargs):
-        self._proc_hasher = kwargs.get("proc_hasher", _DefaultHasher)
-        self._signature_hasher = kwargs.get("signature_hasher", _DefaultHasher)
+        """TODO: Implement this function"""
+        self._hasher = kwargs.get("hasher", _DefaultHasher)
 
     def get_encrypt(self):
-        return se.get_encrypt(self._proc_hasher, self._signature_hasher)
+        """TODO: Implement this function"""
+        return se.get_encrypt(self._hasher)
 
     def get_needed_objects(self):
+        """TODO: Implement this function"""
         return [
             seu.hash_bytes,
             seu.int_to_bytes,
             seu.split_encrypted_and_signature,
             seu.proc_bytes,
-            bu.bytestr_to_bytes,
             se.get_decrypt,
             decrypt_data,
             run_puzzle,
         ]
 
-    def get_constants_str(
-        self,
-    ) -> str:
-        return (
-            "_DECRYPT = get_decrypt("
-            f"{_get_hasher_name(self._proc_hasher)}, "
-            f"{_get_hasher_name(self._signature_hasher)})"
-        )
+    def get_constants_str(self) ->str:
+        """TODO: Implement this function"""
+        decrypt_str = f"_DECRYPT = get_decrypt({_get_hasher_name(self._hasher)})"
+        return decrypt_str
 
 
 def _list_of_bytes_to_str(in_list: typing.List[bytes]) -> str:
